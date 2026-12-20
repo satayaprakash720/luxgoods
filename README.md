@@ -63,11 +63,10 @@ funiture/
 
 | Field | Value |
 | --- | --- |
-| Username | `admin` |
-| Password | `pwd123321` |
 | Email | `abc@gmail.com` |
+| Password | `pwd123321` |
 
-You can also register a new account from `register.html`.
+You can also register a new account from `register.html` (username, password and email) and log in with your email + password.
 
 ## Notes
 

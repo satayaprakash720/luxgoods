@@ -62,14 +62,14 @@
         <form id="loginForm">
           <div class="txt_field">
             <input
-              type="text"
+              type="email"
               class="input"
-              id="username"
-              name="username"
+              id="email"
+              name="email"
               required
-              autocomplete="username"
-              placeholder="Enter Username"
-              aria-label="Username"
+              autocomplete="email"
+              placeholder="Enter Email"
+              aria-label="Email"
             />
           </div>
           <div class="txt_field">
@@ -84,18 +84,6 @@
               aria-label="Password"
             />
           </div>
-          <div class="txt_field">
-            <input
-              type="email"
-              class="input"
-              id="email"
-              name="email"
-              required
-              autocomplete="email"
-              placeholder="Enter Email"
-              aria-label="Email"
-            />
-          </div>
           <p id="error-message" class="form-message" role="alert"></p>
           <input type="submit" value="Login" />
           <div class="signup_link">
@@ -103,7 +91,7 @@
           </div>
           <p class="demo-hint">
             <strong>Demo account</strong><br />
-            Username: admin &nbsp;•&nbsp; Password: pwd123321 &nbsp;•&nbsp; Email: abc@gmail.com
+            Email: abc@gmail.com &nbsp;•&nbsp; Password: pwd123321
           </p>
         </form>
       </div>
@@ -128,32 +116,35 @@
         form.addEventListener("submit", function (event) {
           event.preventDefault();
 
-          var username = document.getElementById("username").value.trim();
-          var password = document.getElementById("password").value.trim();
           var email = document.getElementById("email").value.trim();
+          var password = document.getElementById("password").value.trim();
 
           errorMessage.classList.remove("form-message--success");
           errorMessage.textContent = "";
 
+          // Find a registered account by email + password
           var users = window.LuxGoods.getUsers();
-          var stored = users[username.toLowerCase()];
-
-          var validStored =
-            stored &&
-            stored.password === password &&
-            String(stored.email || "").toLowerCase() === email.toLowerCase();
+          var matched = null;
+          Object.keys(users).forEach(function (key) {
+            var account = users[key];
+            if (
+              account &&
+              String(account.email || "").toLowerCase() === email.toLowerCase() &&
+              account.password === password
+            ) {
+              matched = account;
+            }
+          });
 
           var validDemo =
-            username === DEMO.username &&
-            password === DEMO.password &&
-            email.toLowerCase() === DEMO.email;
+            email.toLowerCase() === DEMO.email && password === DEMO.password;
 
-          if (!validStored && !validDemo) {
-            errorMessage.textContent = "Invalid username, password or email.";
+          if (!matched && !validDemo) {
+            errorMessage.textContent = "Invalid email or password.";
             return;
           }
 
-          window.LuxGoods.setCurrentUser(validStored ? stored.username : DEMO.username);
+          window.LuxGoods.setCurrentUser(matched ? matched.username : DEMO.username);
           errorMessage.classList.add("form-message--success");
           errorMessage.textContent = "Login successful! Redirecting...";
 
