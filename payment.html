@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="author" content="Satya Prakash" />
+    <meta name="description" content="Complete your delivery details and confirm payment for your LuxGoods order." />
+    <title>Checkout | LuxGoods</title>
+    <link rel="shortcut icon" href="assets/sofa-xxl.png" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/remixicon@4.3.0/fonts/remixicon.css" />
+    <link rel="stylesheet" href="index.css" />
+    <link rel="stylesheet" href="payment.css" />
+  </head>
+
+  <body>
+    <!-- ============================== Navbar ============================== -->
+    <nav id="nav">
+      <div class="nav__header">
+        <div class="nav__logo">
+          <a href="index.html" aria-label="LuxGoods home">
+            <img src="assets/LOGO.png" alt="LuxGoods logo" class="logo" />
+          </a>
+        </div>
+        <div class="nav__menu__btn" id="menu-btn">
+          <i class="ri-menu-line"></i>
+        </div>
+      </div>
+      <div class="links">
+        <ul class="nav__links" id="nav-links">
+          <li><a href="index.html">Home</a></li>
+          <li>
+            <a href="product.html">Products</a>
+            <div class="cotagory_menu">
+              <ul>
+                <li><a href="sofa.html">Sofa</a></li>
+                <li><a href="chair.html">Chair</a></li>
+                <li><a href="lamp.html">Lamp</a></li>
+                <li><a href="table.html">Table</a></li>
+              </ul>
+            </div>
+          </li>
+          <li><a href="About_us.html">About</a></li>
+          <li><a href="index.html#contact">Contact</a></li>
+          <li><a href="login.html" id="login">Login</a></li>
+          <li>
+            <a href="order_view.html" id="buy" aria-label="View shopping cart">
+              <i class="fas fa-shopping-cart cart-icon"></i>
+              <span class="cart-count">0</span>
+            </a>
+          </li>
+        </ul>
+      </div>
+    </nav>
+
+    <!-- ============================== Checkout ============================== -->
+    <main class="checkout section__container">
+      <div class="checkout__top">
+        <a href="order_view.html" class="back-link"><i class="ri-arrow-left-line"></i> Back to cart</a>
+      </div>
+
+      <div class="checkout__header">
+        <h1 class="section__header">Checkout</h1>
+        <p class="section__description">Complete your delivery and payment details to place your order.</p>
+      </div>
+
+      <!-- Empty cart notice -->
+      <section id="checkout-empty" class="empty-state checkout-empty" hidden>
+        <i class="ri-shopping-cart-2-line"></i>
+        <h2>Your cart is empty</h2>
+        <p>Add some products to your cart before checking out.</p>
+        <a href="product.html" class="btn btn--primary">Browse Products</a>
+      </section>
+
+      <!-- Checkout form -->
+      <form id="checkout-form" class="checkout__grid" novalidate>
+        <div class="checkout__main">
+          <!-- Delivery -->
+          <section class="checkout-card" aria-labelledby="delivery-title">
+            <h2 class="checkout-card__title" id="delivery-title">
+              <span class="step">1</span> Delivery Information
+            </h2>
+
+            <div class="form-grid">
+              <div class="form-field">
+                <label for="first-name">First Name</label>
+                <input type="text" id="first-name" name="first-name" autocomplete="given-name" placeholder="e.g. Alex" required />
+              </div>
+
+              <div class="form-field">
+                <label for="last-name">Last Name</label>
+                <input type="text" id="last-name" name="last-name" autocomplete="family-name" placeholder="e.g. Morgan" required />
+              </div>
+
+              <div class="form-field">
+                <label for="email">Email</label>
+                <input type="email" id="email" name="email" autocomplete="email" placeholder="you@example.com" required />
+              </div>
+
+              <div class="form-field">
+                <label for="phone">Phone</label>
+                <input type="tel" id="phone" name="phone" autocomplete="tel" placeholder="09 xxx xxx xxx" pattern="[0-9+\-\s()]{6,18}" title="Enter a valid phone number (6–18 digits)" required />
+              </div>
+
+              <div class="form-field form-field--full">
+                <label for="address">Address</label>
+                <input type="text" id="address" name="address" autocomplete="street-address" placeholder="House number, street, township" required />
+              </div>
+
+              <div class="form-field">
+                <label for="city">City</label>
+                <input type="text" id="city" name="city" autocomplete="address-level2" placeholder="e.g. Yangon" required />
+              </div>
+
+              <div class="form-field">
+                <label for="state">State / Region</label>
+                <input type="text" id="state" name="state" autocomplete="address-level1" placeholder="e.g. Yangon Region" required />
+              </div>
+
+              <div class="form-field">
+                <label for="postal-code">Postal Code <span class="optional">(optional)</span></label>
+                <input type="text" id="postal-code" name="postal-code" autocomplete="postal-code" placeholder="e.g. 11181" />
+              </div>
+
+              <div class="form-field">
+                <label for="delivery-method">Delivery Method</label>
+                <select id="delivery-method" name="delivery-method" required>
+                  <option value="yangon" data-fee="5">Yangon Delivery ($5.00)</option>
+                  <option value="national" data-fee="10">National Delivery ($10.00)</option>
+                  <option value="royal" data-fee="25">Royal Express ($25.00)</option>
+                </select>
+              </div>
+            </div>
+          </section>
+
+          <!-- Payment -->
+          <section class="checkout-card" aria-labelledby="payment-title">
+            <h2 class="checkout-card__title" id="payment-title">
+              <span class="step">2</span> Payment Method
+            </h2>
+
+            <div class="payment-options" role="radiogroup" aria-label="Payment method">
+              <label class="payment-option">
+                <input type="radio" name="payment-method" value="cash-on-delivery" checked />
+                <span>Cash on Delivery <small>Pay in cash when your furniture arrives</small></span>
+              </label>
+              <label class="payment-option">
+                <input type="radio" name="payment-method" value="kpay" />
+                <span>KPay <small>Transfer via KPay mobile wallet</small></span>
+              </label>
+              <label class="payment-option">
+                <input type="radio" name="payment-method" value="wavepay" />
+                <span>WavePay <small>Transfer via WavePay mobile wallet</small></span>
+              </label>
+            </div>
+            <p class="payment-note" id="payment-note"></p>
+
+            <div class="form-field form-field--full" style="margin-top: 1rem; margin-bottom: 0">
+              <label for="billing-address">Billing Address <span class="optional">(optional)</span></label>
+              <input type="text" id="billing-address" name="billing-address" autocomplete="billing street-address" placeholder="Leave blank to use your delivery address" />
+            </div>
+          </section>
+        </div>
+
+        <!-- Order summary -->
+        <aside class="checkout-card checkout__summary" aria-label="Order summary">
+          <h2 class="summary-title">Order Summary</h2>
+          <ul class="summary-items" id="summary-items"></ul>
+
+          <div class="summary-row">
+            <span>Items (<span id="summary-count">0</span>)</span>
+            <span id="summary-subtotal">$0.00</span>
+          </div>
+          <div class="summary-row">
+            <span>Delivery fee</span>
+            <span id="summary-delivery">$5.00</span>
+          </div>
+          <div class="summary-total">
+            <span>Total</span>
+            <span id="summary-total">$0.00</span>
+          </div>
+
+          <button type="submit" class="btn btn--accent checkout__submit" id="pay-btn">
+            <i class="ri-secure-payment-line"></i> Confirm Payment
+          </button>
+          <a href="product.html" class="btn btn--ghost checkout__cancel">Cancel</a>
+        </aside>
+      </form>
+
+      <!-- Success message -->
+      <section id="order-success" class="order-success" hidden>
+        <div class="order-success__icon"><i class="ri-check-line"></i></div>
+        <h2>Thank you, <span id="success-name">Customer</span>!</h2>
+        <p>Your order has been placed successfully. We'll contact you soon to arrange delivery.</p>
+        <div class="order-success__details">
+          <div><span>Order No.</span><strong id="success-order">—</strong></div>
+          <div><span>Payment Method</span><strong id="success-payment">—</strong></div>
+          <div><span>Delivery Method</span><strong id="success-delivery">—</strong></div>
+          <div><span>Total</span><strong id="success-total">$0.00</strong></div>
+        </div>
+        <a href="product.html" class="btn btn--primary"><i class="ri-store-2-line"></i> Continue Shopping</a>
+        <a href="index.html" class="btn btn--ghost"><i class="ri-home-4-line"></i> Back to Home</a>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="footer__bar">
+        © 2026 LUXGOODS Industry Co., Ltd. All rights reserved.
+        <span class="footer__credit">Designed &amp; developed by <strong>Satya Prakash</strong></span>
+      </div>
+    </footer>
+
+    <button type="button" id="toTop" aria-label="Back to top"><i class="ri-arrow-up-line"></i></button>
+
+    <script src="main.js"></script>
+    <script>
+      (function () {
+        "use strict";
+
+        var LG = window.LuxGoods;
+        var form = document.getElementById("checkout-form");
+        var emptyState = document.getElementById("checkout-empty");
+        var successPanel = document.getElementById("order-success");
+        var headerBlock = document.querySelector(".checkout__header");
+        var topBlock = document.querySelector(".checkout__top");
+        var deliverySelect = document.getElementById("delivery-method");
+        var paymentNote = document.getElementById("payment-note");
+
+        var PAYMENT_LABELS = {
+          "cash-on-delivery": "Cash on Delivery",
+          kpay: "KPay",
+          wavepay: "WavePay"
+        };
+
+        var PAYMENT_NOTES = {
+          "cash-on-delivery": "Pay with cash when your order is delivered to your door.",
+          kpay: "Pay via KPay. Our team will contact you with the transfer details after you confirm.",
+          wavepay: "Pay via WavePay. Our team will contact you with the transfer details after you confirm."
+        };
+
+        function getDeliveryFee() {
+          var option = deliverySelect.options[deliverySelect.selectedIndex];
+          var fee = option ? parseFloat(option.getAttribute("data-fee")) : 0;
+          return isNaN(fee) ? 0 : fee;
+        }
+
+        function getSelectedPayment() {
+          var selected = form.querySelector('input[name="payment-method"]:checked');
+          return selected ? selected.value : "cash-on-delivery";
+        }
+
+        function updatePaymentNote() {
+          paymentNote.textContent = PAYMENT_NOTES[getSelectedPayment()] || "";
+        }
+
+        function renderSummary() {
+          var cart = LG.getCart();
+          var hasItems = cart.length > 0;
+
+          form.hidden = !hasItems;
+          emptyState.hidden = hasItems;
+
+          if (!hasItems) return;
+
+          var list = document.getElementById("summary-items");
+          list.innerHTML = "";
+
+          var subtotal = 0;
+          var totalQty = 0;
+
+          cart.forEach(function (item) {
+            subtotal += item.price * item.qty;
+            totalQty += item.qty;
+
+            var li = document.createElement("li");
+            li.className = "summary-item";
+
+            var img = document.createElement("img");
+            img.className = "summary-item__img";
+            img.src = item.image || "assets/sofa-xxl.png";
+            img.alt = item.name;
+
+            var info = document.createElement("div");
+            info.className = "summary-item__info";
+
+            var name = document.createElement("div");
+            name.className = "summary-item__name";
+            name.textContent = item.name;
+
+            var meta = document.createElement("div");
+            meta.className = "summary-item__meta";
+            meta.textContent = item.qty + " × " + LG.formatPrice(item.price);
+
+            info.appendChild(name);
+            info.appendChild(meta);
+
+            var lineTotal = document.createElement("div");
+            lineTotal.className = "summary-item__total";
+            lineTotal.textContent = LG.formatPrice(item.price * item.qty);
+
+            li.appendChild(img);
+            li.appendChild(info);
+            li.appendChild(lineTotal);
+            list.appendChild(li);
+          });
+
+          var fee = getDeliveryFee();
+          document.getElementById("summary-count").textContent = String(totalQty);
+          document.getElementById("summary-subtotal").textContent = LG.formatPrice(subtotal);
+          document.getElementById("summary-delivery").textContent = LG.formatPrice(fee);
+          document.getElementById("summary-total").textContent = LG.formatPrice(subtotal + fee);
+        }
+
+        deliverySelect.addEventListener("change", renderSummary);
+
+        form.addEventListener("change", function (event) {
+          if (event.target && event.target.name === "payment-method") {
+            updatePaymentNote();
+          }
+        });
+
+        form.addEventListener("submit", function (event) {
+          event.preventDefault();
+
+          var cart = LG.getCart();
+          if (!cart.length) {
+            LG.showToast("Your cart is empty.", "error");
+            renderSummary();
+            return;
+          }
+
+          if (!form.checkValidity()) {
+            form.reportValidity();
+            var firstInvalid = form.querySelector(":invalid");
+            if (firstInvalid) firstInvalid.focus();
+            return;
+          }
+
+          var firstName = document.getElementById("first-name").value.trim();
+          var subtotal = cart.reduce(function (sum, item) {
+            return sum + item.price * item.qty;
+          }, 0);
+          var fee = getDeliveryFee();
+          var total = subtotal + fee;
+
+          var deliveryText = deliverySelect.options[deliverySelect.selectedIndex].textContent
+            .replace(/\s*\(.*\)\s*$/, "")
+            .trim();
+          var paymentText = PAYMENT_LABELS[getSelectedPayment()] || "Cash on Delivery";
+          var orderNo =
+            "LG-" + String(Date.now()).slice(-6) + "-" + String(Math.floor(100 + Math.random() * 900));
+
+          document.getElementById("success-name").textContent = firstName;
+          document.getElementById("success-order").textContent = orderNo;
+          document.getElementById("success-payment").textContent = paymentText;
+          document.getElementById("success-delivery").textContent = deliveryText;
+          document.getElementById("success-total").textContent = LG.formatPrice(total);
+
+          // Order placed: clear the cart and show confirmation
+          LG.saveCart([]);
+          try {
+            sessionStorage.removeItem("luxgoods_invoice");
+          } catch (error) {
+            /* ignore */
+          }
+
+          form.hidden = true;
+          form.reset();
+          emptyState.hidden = true;
+          if (headerBlock) headerBlock.hidden = true;
+          if (topBlock) topBlock.hidden = true;
+          successPanel.hidden = false;
+
+          window.scrollTo({ top: 0, behavior: "smooth" });
+          LG.showToast("Order " + orderNo + " confirmed!");
+        });
+
+        updatePaymentNote();
+        renderSummary();
+      })();
+    </script>
+  </body>
+</html>

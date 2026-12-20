@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="author" content="Satya Prakash" />
+    <meta name="description" content="Review the items in your LuxGoods shopping cart and proceed to secure checkout." />
+    <title>Your Cart | LuxGoods</title>
+    <link rel="shortcut icon" href="assets/sofa-xxl.png" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/remixicon@4.3.0/fonts/remixicon.css" />
+    <link rel="stylesheet" href="index.css" />
+    <link rel="stylesheet" href="order.css" />
+  </head>
+
+  <body>
+    <!-- ============================== Navbar ============================== -->
+    <nav id="nav">
+      <div class="nav__header">
+        <div class="nav__logo">
+          <a href="index.html" aria-label="LuxGoods home">
+            <img src="assets/LOGO.png" alt="LuxGoods logo" class="logo" />
+          </a>
+        </div>
+        <div class="nav__menu__btn" id="menu-btn">
+          <i class="ri-menu-line"></i>
+        </div>
+      </div>
+      <div class="links">
+        <ul class="nav__links" id="nav-links">
+          <li><a href="index.html">Home</a></li>
+          <li>
+            <a href="product.html">Products</a>
+            <div class="cotagory_menu">
+              <ul>
+                <li><a href="sofa.html">Sofa</a></li>
+                <li><a href="chair.html">Chair</a></li>
+                <li><a href="lamp.html">Lamp</a></li>
+                <li><a href="table.html">Table</a></li>
+              </ul>
+            </div>
+          </li>
+          <li><a href="About_us.html">About</a></li>
+          <li><a href="index.html#contact">Contact</a></li>
+          <li><a href="login.html" id="login">Login</a></li>
+          <li>
+            <a href="order_view.html" id="buy" aria-label="View shopping cart" aria-current="page">
+              <i class="fas fa-shopping-cart cart-icon"></i>
+              <span class="cart-count">0</span>
+            </a>
+          </li>
+        </ul>
+      </div>
+    </nav>
+
+    <!-- ============================== Cart ============================== -->
+    <main class="cart section__container">
+      <div class="cart__header">
+        <h1 class="section__header">Shopping Cart</h1>
+        <p class="section__description">Review your items before proceeding to checkout.</p>
+      </div>
+
+      <div id="cart-layout" class="cart__layout">
+        <section class="cart__panel" aria-label="Cart items">
+          <div class="invoice-meta">
+            <span><strong>Invoice No:</strong> <span id="invoice-no">—</span></span>
+            <span><strong>Account No:</strong> 887 489 488 895</span>
+            <span><strong>Date:</strong> <span id="invoice-date">—</span></span>
+          </div>
+          <div class="table-wrap">
+            <table class="cart-table">
+              <thead>
+                <tr>
+                  <th scope="col">Description</th>
+                  <th scope="col">Price</th>
+                  <th scope="col">Qty</th>
+                  <th scope="col">Total</th>
+                  <th scope="col"><span class="sr-only">Remove</span></th>
+                </tr>
+              </thead>
+              <tbody id="cart-body"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <aside class="cart__summary" aria-label="Order summary">
+          <h2 class="summary-title">Order Summary</h2>
+          <div class="summary-row">
+            <span>Items (<span id="summary-qty">0</span>)</span>
+            <span id="summary-subtotal">$0.00</span>
+          </div>
+          <div class="summary-row">
+            <span>Delivery</span>
+            <span>Calculated at checkout</span>
+          </div>
+          <div class="summary-total">
+            <span>Total</span>
+            <span id="summary-total">$0.00</span>
+          </div>
+          <a href="payment.html" class="btn btn--accent">
+            <i class="ri-bank-card-line"></i> Proceed to Checkout
+          </a>
+          <a href="product.html" class="btn btn--ghost">
+            <i class="ri-arrow-left-line"></i> Continue Shopping
+          </a>
+          <p class="cart__note">Cash on Delivery, KPay &amp; WavePay accepted</p>
+        </aside>
+      </div>
+
+      <div id="cart-empty" class="empty-state cart-empty" hidden>
+        <i class="ri-shopping-cart-2-line"></i>
+        <h2>Your cart is empty</h2>
+        <p>Looks like you haven't added any products yet.</p>
+        <a href="product.html" class="btn btn--primary">Browse Products</a>
+      </div>
+    </main>
+
+    <footer class="footer">
+      <div class="footer__bar">
+        © 2026 LUXGOODS Industry Co., Ltd. All rights reserved.
+        <span class="footer__credit">Designed &amp; developed by <strong>Satya Prakash</strong></span>
+      </div>
+    </footer>
+
+    <button type="button" id="toTop" aria-label="Back to top"><i class="ri-arrow-up-line"></i></button>
+
+    <script src="main.js"></script>
+    <script>
+      (function () {
+        "use strict";
+
+        var LG = window.LuxGoods;
+        var layout = document.getElementById("cart-layout");
+        var emptyState = document.getElementById("cart-empty");
+        var tbody = document.getElementById("cart-body");
+
+        // Invoice number stays the same for the whole browser session
+        var invoiceNo = "";
+        try {
+          invoiceNo = sessionStorage.getItem("luxgoods_invoice") || "";
+          if (!invoiceNo) {
+            invoiceNo = "LG-" + String(Math.floor(100000 + Math.random() * 900000));
+            sessionStorage.setItem("luxgoods_invoice", invoiceNo);
+          }
+        } catch (error) {
+          invoiceNo = "LG-000001";
+        }
+
+        document.getElementById("invoice-no").textContent = invoiceNo;
+        document.getElementById("invoice-date").textContent = new Date().toLocaleDateString("en-GB", {
+          day: "2-digit",
+          month: "short",
+          year: "numeric"
+        });
+
+        function changeQty(index, delta) {
+          var cart = LG.getCart();
+          if (!cart[index]) return;
+          cart[index].qty += delta;
+          if (cart[index].qty < 1) cart.splice(index, 1);
+          LG.saveCart(cart);
+          renderCart();
+        }
+
+        function removeItem(index) {
+          var cart = LG.getCart();
+          if (!cart[index]) return;
+          var removed = cart.splice(index, 1)[0];
+          LG.saveCart(cart);
+          renderCart();
+          if (removed) LG.showToast("Removed “" + removed.name + "” from cart");
+        }
+
+        function el(tag, className, text) {
+          var node = document.createElement(tag);
+          if (className) node.className = className;
+          if (text !== undefined) node.textContent = text;
+          return node;
+        }
+
+        function renderCart() {
+          var cart = LG.getCart();
+          var hasItems = cart.length > 0;
+
+          layout.hidden = !hasItems;
+          emptyState.hidden = hasItems;
+          tbody.innerHTML = "";
+
+          var subtotal = 0;
+          var totalQty = 0;
+
+          cart.forEach(function (item, index) {
+            var lineTotal = item.price * item.qty;
+            subtotal += lineTotal;
+            totalQty += item.qty;
+
+            var row = document.createElement("tr");
+
+            // Product cell
+            var productCell = document.createElement("td");
+            var productWrap = el("div", "cart-product");
+            var img = document.createElement("img");
+            img.className = "cart-product__img";
+            img.src = item.image || "assets/sofa-xxl.png";
+            img.alt = item.name;
+            img.loading = "lazy";
+            var name = el("span", "cart-product__name", item.name);
+            productWrap.appendChild(img);
+            productWrap.appendChild(name);
+            productCell.appendChild(productWrap);
+            row.appendChild(productCell);
+
+            // Price cell
+            var priceCell = el("td", "col-price", LG.formatPrice(item.price));
+            row.appendChild(priceCell);
+
+            // Quantity cell
+            var qtyCell = document.createElement("td");
+            var qtyBox = el("div", "qty-control");
+
+            var minusBtn = el("button");
+            minusBtn.type = "button";
+            minusBtn.setAttribute("aria-label", "Decrease quantity of " + item.name);
+            minusBtn.innerHTML = '<i class="ri-subtract-line"></i>';
+            minusBtn.addEventListener("click", function () {
+              changeQty(index, -1);
+            });
+
+            var qtyValue = el("span", "qty-control__value", String(item.qty));
+
+            var plusBtn = el("button");
+            plusBtn.type = "button";
+            plusBtn.setAttribute("aria-label", "Increase quantity of " + item.name);
+            plusBtn.innerHTML = '<i class="ri-add-line"></i>';
+            plusBtn.addEventListener("click", function () {
+              changeQty(index, 1);
+            });
+
+            qtyBox.appendChild(minusBtn);
+            qtyBox.appendChild(qtyValue);
+            qtyBox.appendChild(plusBtn);
+            qtyCell.appendChild(qtyBox);
+            row.appendChild(qtyCell);
+
+            // Line total cell
+            row.appendChild(el("td", "col-total", LG.formatPrice(lineTotal)));
+
+            // Remove cell
+            var removeCell = document.createElement("td");
+            var removeBtn = el("button", "remove-btn");
+            removeBtn.type = "button";
+            removeBtn.setAttribute("aria-label", "Remove " + item.name + " from cart");
+            removeBtn.innerHTML = '<i class="ri-delete-bin-6-line"></i>';
+            removeBtn.addEventListener("click", function () {
+              removeItem(index);
+            });
+            removeCell.appendChild(removeBtn);
+            row.appendChild(removeCell);
+
+            tbody.appendChild(row);
+          });
+
+          document.getElementById("summary-qty").textContent = String(totalQty);
+          document.getElementById("summary-subtotal").textContent = LG.formatPrice(subtotal);
+          document.getElementById("summary-total").textContent = LG.formatPrice(subtotal);
+        }
+
+        renderCart();
+      })();
+    </script>
+  </body>
+</html>

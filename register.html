@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="author" content="Satya Prakash" />
+    <meta name="description" content="Create a LuxGoods account to add furniture to your cart and check out." />
+    <title>Register | LuxGoods</title>
+    <link rel="shortcut icon" href="assets/sofa-xxl.png" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/remixicon@4.3.0/fonts/remixicon.css" />
+    <link rel="stylesheet" href="index.css" />
+    <link rel="stylesheet" href="style_for_login_register.css" />
+  </head>
+
+  <body class="auth-page">
+    <!-- ============================== Navbar ============================== -->
+    <nav id="nav">
+      <div class="nav__header">
+        <div class="nav__logo">
+          <a href="index.html" aria-label="LuxGoods home">
+            <img src="assets/LOGO.png" alt="LuxGoods logo" class="logo" />
+          </a>
+        </div>
+        <div class="nav__menu__btn" id="menu-btn">
+          <i class="ri-menu-line"></i>
+        </div>
+      </div>
+      <div class="links">
+        <ul class="nav__links" id="nav-links">
+          <li><a href="index.html">Home</a></li>
+          <li>
+            <a href="product.html">Products</a>
+            <div class="cotagory_menu">
+              <ul>
+                <li><a href="sofa.html">Sofa</a></li>
+                <li><a href="chair.html">Chair</a></li>
+                <li><a href="lamp.html">Lamp</a></li>
+                <li><a href="table.html">Table</a></li>
+              </ul>
+            </div>
+          </li>
+          <li><a href="About_us.html">About</a></li>
+          <li><a href="index.html#contact">Contact</a></li>
+          <li><a href="login.html" id="login">Login</a></li>
+          <li>
+            <a href="order_view.html" id="buy" aria-label="View shopping cart">
+              <i class="fas fa-shopping-cart cart-icon"></i>
+              <span class="cart-count">0</span>
+            </a>
+          </li>
+        </ul>
+      </div>
+    </nav>
+
+    <!-- ============================== Register card ============================== -->
+    <main class="auth-wrapper">
+      <div class="center">
+        <h1>Register</h1>
+        <p class="auth-subtitle">Create your free account to start shopping.</p>
+
+        <form id="registerForm">
+          <div class="txt_field">
+            <input
+              type="text"
+              class="input"
+              id="regUsername"
+              name="regUsername"
+              required
+              minlength="3"
+              autocomplete="username"
+              placeholder="Enter Username"
+              aria-label="Username"
+            />
+          </div>
+          <div class="txt_field">
+            <input
+              type="password"
+              class="input"
+              id="regPassword"
+              name="regPassword"
+              required
+              minlength="6"
+              autocomplete="new-password"
+              placeholder="Enter Password"
+              aria-label="Password"
+            />
+          </div>
+          <div class="txt_field">
+            <input
+              type="email"
+              class="input"
+              id="regEmail"
+              name="regEmail"
+              required
+              autocomplete="email"
+              placeholder="Enter Email"
+              aria-label="Email"
+            />
+          </div>
+          <p id="message" class="form-message" role="alert"></p>
+          <input type="submit" value="Register" />
+          <div class="login_link">
+            Already have an account? <a href="login.html">Login</a>
+          </div>
+        </form>
+      </div>
+    </main>
+
+    <footer class="footer">
+      <div class="footer__bar">
+        © 2026 LUXGOODS Industry Co., Ltd. All rights reserved.
+        <span class="footer__credit">Designed &amp; developed by <strong>Satya Prakash</strong></span>
+      </div>
+    </footer>
+
+    <script src="main.js"></script>
+    <script>
+      (function () {
+        "use strict";
+
+        var form = document.getElementById("registerForm");
+        var message = document.getElementById("message");
+
+        function showError(text) {
+          message.classList.remove("form-message--success");
+          message.textContent = text;
+        }
+
+        form.addEventListener("submit", function (event) {
+          event.preventDefault();
+
+          var username = document.getElementById("regUsername").value.trim();
+          var password = document.getElementById("regPassword").value.trim();
+          var email = document.getElementById("regEmail").value.trim();
+
+          if (username.length < 3) {
+            showError("Username must be at least 3 characters long.");
+            return;
+          }
+          if (!/^[a-zA-Z0-9_. -]+$/.test(username)) {
+            showError("Username may only contain letters, numbers, spaces, dots, dashes and underscores.");
+            return;
+          }
+          if (password.length < 6) {
+            showError("Password must be at least 6 characters long.");
+            return;
+          }
+          if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+            showError("Please enter a valid email address.");
+            return;
+          }
+
+          var users = window.LuxGoods.getUsers();
+          var key = username.toLowerCase();
+
+          if (key === "admin") {
+            showError("That username is reserved. Please choose another one.");
+            return;
+          }
+          if (users[key]) {
+            showError("Username already exists! Please choose another one.");
+            return;
+          }
+
+          users[key] = { username: username, password: password, email: email };
+          if (!window.LuxGoods.saveUsers(users)) {
+            showError("Could not save your account. Please check your browser storage settings.");
+            return;
+          }
+
+          window.LuxGoods.setCurrentUser(username);
+          message.classList.add("form-message--success");
+          message.textContent = "Registration successful! Redirecting...";
+
+          window.setTimeout(function () {
+            window.location.href = "index.html";
+          }, 1200);
+        });
+      })();
+    </script>
+  </body>
+</html>

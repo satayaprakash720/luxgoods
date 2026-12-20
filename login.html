@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="author" content="Satya Prakash" />
+    <meta name="description" content="Log in to your LuxGoods account to shop furniture and manage your cart." />
+    <title>Login | LuxGoods</title>
+    <link rel="shortcut icon" href="assets/sofa-xxl.png" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/remixicon@4.3.0/fonts/remixicon.css" />
+    <link rel="stylesheet" href="index.css" />
+    <link rel="stylesheet" href="style_for_login_register.css" />
+  </head>
+
+  <body class="auth-page">
+    <!-- ============================== Navbar ============================== -->
+    <nav id="nav">
+      <div class="nav__header">
+        <div class="nav__logo">
+          <a href="index.html" aria-label="LuxGoods home">
+            <img src="assets/LOGO.png" alt="LuxGoods logo" class="logo" />
+          </a>
+        </div>
+        <div class="nav__menu__btn" id="menu-btn">
+          <i class="ri-menu-line"></i>
+        </div>
+      </div>
+      <div class="links">
+        <ul class="nav__links" id="nav-links">
+          <li><a href="index.html">Home</a></li>
+          <li>
+            <a href="product.html">Products</a>
+            <div class="cotagory_menu">
+              <ul>
+                <li><a href="sofa.html">Sofa</a></li>
+                <li><a href="chair.html">Chair</a></li>
+                <li><a href="lamp.html">Lamp</a></li>
+                <li><a href="table.html">Table</a></li>
+              </ul>
+            </div>
+          </li>
+          <li><a href="About_us.html">About</a></li>
+          <li><a href="index.html#contact">Contact</a></li>
+          <li><a href="login.html" id="login">Login</a></li>
+          <li>
+            <a href="order_view.html" id="buy" aria-label="View shopping cart">
+              <i class="fas fa-shopping-cart cart-icon"></i>
+              <span class="cart-count">0</span>
+            </a>
+          </li>
+        </ul>
+      </div>
+    </nav>
+
+    <!-- ============================== Login card ============================== -->
+    <main class="auth-wrapper">
+      <div class="center">
+        <h1>Login</h1>
+        <p class="auth-subtitle">Welcome back! Enter your details to continue shopping.</p>
+
+        <form id="loginForm">
+          <div class="txt_field">
+            <input
+              type="text"
+              class="input"
+              id="username"
+              name="username"
+              required
+              autocomplete="username"
+              placeholder="Enter Username"
+              aria-label="Username"
+            />
+          </div>
+          <div class="txt_field">
+            <input
+              type="password"
+              class="input"
+              id="password"
+              name="password"
+              required
+              autocomplete="current-password"
+              placeholder="Enter Password"
+              aria-label="Password"
+            />
+          </div>
+          <div class="txt_field">
+            <input
+              type="email"
+              class="input"
+              id="email"
+              name="email"
+              required
+              autocomplete="email"
+              placeholder="Enter Email"
+              aria-label="Email"
+            />
+          </div>
+          <p id="error-message" class="form-message" role="alert"></p>
+          <input type="submit" value="Login" />
+          <div class="signup_link">
+            Not a member? <a href="register.html">Register Here</a>
+          </div>
+          <p class="demo-hint">
+            <strong>Demo account</strong><br />
+            Username: admin &nbsp;•&nbsp; Password: pwd123321 &nbsp;•&nbsp; Email: abc@gmail.com
+          </p>
+        </form>
+      </div>
+    </main>
+
+    <footer class="footer">
+      <div class="footer__bar">
+        © 2026 LUXGOODS Industry Co., Ltd. All rights reserved.
+        <span class="footer__credit">Designed &amp; developed by <strong>Satya Prakash</strong></span>
+      </div>
+    </footer>
+
+    <script src="main.js"></script>
+    <script>
+      (function () {
+        "use strict";
+
+        var DEMO = { username: "admin", password: "pwd123321", email: "abc@gmail.com" };
+        var form = document.getElementById("loginForm");
+        var errorMessage = document.getElementById("error-message");
+
+        form.addEventListener("submit", function (event) {
+          event.preventDefault();
+
+          var username = document.getElementById("username").value.trim();
+          var password = document.getElementById("password").value.trim();
+          var email = document.getElementById("email").value.trim();
+
+          errorMessage.classList.remove("form-message--success");
+          errorMessage.textContent = "";
+
+          var users = window.LuxGoods.getUsers();
+          var stored = users[username.toLowerCase()];
+
+          var validStored =
+            stored &&
+            stored.password === password &&
+            String(stored.email || "").toLowerCase() === email.toLowerCase();
+
+          var validDemo =
+            username === DEMO.username &&
+            password === DEMO.password &&
+            email.toLowerCase() === DEMO.email;
+
+          if (!validStored && !validDemo) {
+            errorMessage.textContent = "Invalid username, password or email.";
+            return;
+          }
+
+          window.LuxGoods.setCurrentUser(validStored ? stored.username : DEMO.username);
+          errorMessage.classList.add("form-message--success");
+          errorMessage.textContent = "Login successful! Redirecting...";
+
+          // Only allow redirects to local pages
+          var redirect = "index.html";
+          try {
+            var requested = new URLSearchParams(window.location.search).get("redirect");
+            if (requested && /^[a-z0-9_\-]+\.html(?:[?#].*)?$/i.test(requested)) {
+              redirect = requested;
+            }
+          } catch (error) {
+            redirect = "index.html";
+          }
+
+          window.setTimeout(function () {
+            window.location.href = redirect;
+          }, 600);
+        });
+      })();
+    </script>
+  </body>
+</html>
