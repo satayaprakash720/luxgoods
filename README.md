@@ -6,9 +6,7 @@ A responsive, multi-page furniture shop website built with HTML, CSS and vanilla
 
 ## Live Demo
 
-After enabling GitHub Pages, the site is available at:
-
-`https://<your-github-username>.github.io/<repository-name>/`
+**https://satayaprakash720.github.io/luxgoods/**
 
 ## Features
 
