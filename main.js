@@ -11,6 +11,8 @@
   "use strict";
 
   const CART_KEY = "luxgoods_cart";
+  const CURRENCY = "Ks";
+  const USD_TO_MMK = 3500;
   const USERS_KEY = "luxgoods_users";
   const CURRENT_USER_KEY = "luxgoods_current_user";
   const DEMO_ACCOUNT = { username: "admin", password: "pwd123321", email: "abc@gmail.com" };
@@ -84,13 +86,15 @@
   /* ----------------------------- Cart helpers ----------------------------- */
   function formatPrice(value) {
     const number = Number(value);
-    return "$" + (isFinite(number) ? number : 0).toFixed(2);
+    const amount = isFinite(number) ? Math.round(number) : 0;
+    return CURRENCY + " " + amount.toLocaleString("en-US");
   }
 
   function getCart() {
     const cart = readJSON(CART_KEY, []);
     if (!Array.isArray(cart)) return [];
-    return cart
+    let migrated = false;
+    const items = cart
       .filter(function (item) {
         return (
           item &&
@@ -104,13 +108,22 @@
         );
       })
       .map(function (item) {
+        let price = item.price;
+        // Carts saved before prices switched to MMK still hold USD amounts.
+        // Convert them once so old carts show the correct totals.
+        if (price > 0 && price < 1000) {
+          price = Math.round(price * USD_TO_MMK);
+          migrated = true;
+        }
         return {
           name: item.name,
-          price: item.price,
+          price: price,
           image: typeof item.image === "string" ? item.image : "",
           qty: Math.floor(item.qty)
         };
       });
+    if (migrated) writeJSON(CART_KEY, items);
+    return items;
   }
 
   function saveCart(cart) {
@@ -229,7 +242,8 @@
     if (!nameEl || !priceEl) return;
 
     const name = nameEl.textContent.replace(/\s+/g, " ").trim();
-    const price = parseFloat(priceEl.textContent.replace(/[^0-9.]/g, ""));
+    const rawPrice = priceEl.getAttribute("data-price") || priceEl.textContent;
+    const price = parseFloat(String(rawPrice).replace(/[^0-9.]/g, ""));
     if (!name || isNaN(price)) {
       showToast("Sorry, this product could not be added.", "error");
       return;
@@ -503,6 +517,8 @@
     USERS_KEY: USERS_KEY,
     CURRENT_USER_KEY: CURRENT_USER_KEY,
     DEMO_ACCOUNT: DEMO_ACCOUNT,
+    CURRENCY: CURRENCY,
+    USD_TO_MMK: USD_TO_MMK,
     formatPrice: formatPrice,
     getCart: getCart,
     saveCart: saveCart,

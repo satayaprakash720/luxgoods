@@ -16,7 +16,7 @@ A responsive, multi-page furniture shop website built with HTML, CSS and vanilla
 - **About Us** — company story and values
 - **Login / Register** — account creation + demo account, stored in browser `localStorage`
 - **Cart / Invoice** — quantity controls, remove item, invoice number, live totals
-- **Checkout** — delivery details, delivery fee calculation (USD), Cash on Delivery / KPay / WavePay, order confirmation
+- **Checkout** — delivery details, delivery fee calculation (MMK), Cash on Delivery / KPay / WavePay, order confirmation
 - **Responsive design** — mobile menu, tablet and desktop layouts
 - **Animations** — GSAP + ScrollTrigger (gracefully skipped when reduced motion is enabled)
 
@@ -70,6 +70,7 @@ You can also register a new account from `register.html` (username, password and
 
 ## Notes
 
+- All prices are in Myanmar Kyats (`Ks`). Catalog prices were converted from USD at **Ks 3,500 per $1**, and delivery fees are Ks 17,500 / 35,000 / 87,500.
 - Everything runs with plain static files — open `index.html` directly or serve the folder with any static server.
 - Login and cart data are stored in the browser's `localStorage` (demo only, not secure for real production use).
 - Fonts and icons are loaded from CDNs (Google Fonts, Font Awesome, Remix Icon, GSAP), so an internet connection is needed for those assets on first load.
