@@ -271,11 +271,23 @@
     if (!menuBtn || !navLinks) return;
 
     const icon = menuBtn.querySelector("i");
+    const desktopQuery = window.matchMedia ? window.matchMedia("(min-width: 1024px)") : null;
+    const noHoverQuery = window.matchMedia ? window.matchMedia("(hover: none)") : null;
+
+    function isDesktop() {
+      return desktopQuery ? desktopQuery.matches : window.innerWidth >= 1024;
+    }
 
     function closeMenu() {
       navLinks.classList.remove("open");
       menuBtn.setAttribute("aria-expanded", "false");
       if (icon) icon.className = "ri-menu-line";
+    }
+
+    function closeSubmenus(except) {
+      navLinks.querySelectorAll("li.submenu-open").forEach(function (item) {
+        if (item !== except) item.classList.remove("submenu-open");
+      });
     }
 
     function toggleMenu() {
@@ -302,16 +314,41 @@
       }
     });
 
+    // Touch devices cannot hover the desktop "Products" dropdown: the first tap
+    // opens the submenu and the next tap follows the link.
+    navLinks.querySelectorAll("li").forEach(function (item) {
+      if (!item.querySelector(".cotagory_menu")) return;
+      const link = item.querySelector("a");
+      if (!link) return;
+      link.addEventListener("click", function (event) {
+        const noHover = noHoverQuery ? noHoverQuery.matches : false;
+        if (!isDesktop() || !noHover) return;
+        if (!item.classList.contains("submenu-open")) {
+          event.preventDefault();
+          closeSubmenus(item);
+          item.classList.add("submenu-open");
+        }
+      });
+    });
+
     document.addEventListener("click", function (event) {
-      if (!navLinks.classList.contains("open")) return;
-      const target = event.target;
-      if (target instanceof Node && !navLinks.contains(target) && !menuBtn.contains(target)) {
+      const target = event.target instanceof Node ? event.target : null;
+      if (!target) return;
+
+      if (navLinks.classList.contains("open") && !navLinks.contains(target) && !menuBtn.contains(target)) {
         closeMenu();
+      }
+
+      if (!(target instanceof Element) || !target.closest(".nav__links > li")) {
+        closeSubmenus();
       }
     });
 
     document.addEventListener("keydown", function (event) {
-      if (event.key === "Escape") closeMenu();
+      if (event.key === "Escape") {
+        closeMenu();
+        closeSubmenus();
+      }
     });
 
     navLinks.querySelectorAll("a").forEach(function (link) {
@@ -319,7 +356,10 @@
     });
 
     window.addEventListener("resize", function () {
-      if (window.innerWidth >= 900) closeMenu();
+      if (isDesktop()) {
+        closeMenu();
+        closeSubmenus();
+      }
     });
   }
 
@@ -383,7 +423,7 @@
 
     const gsap = window.gsap;
 
-    if (window.innerWidth >= 900 && document.querySelector(".nav__links")) {
+    if (window.innerWidth >= 1024 && document.querySelector(".nav__links")) {
       gsap.from(".nav__links > li", {
         y: -16,
         opacity: 0,

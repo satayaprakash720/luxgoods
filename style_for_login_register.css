@@ -6,6 +6,7 @@
   display: flex;
   flex-direction: column;
   min-height: 100vh;
+  min-height: 100dvh;
   background-image: url("https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?q=80&w=1632&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D");
   background-repeat: no-repeat;
   background-size: cover;
@@ -159,13 +160,28 @@
   color: var(--primary-color);
 }
 
+@media (max-width: 900px) {
+  .auth-page {
+    background-attachment: scroll;
+  }
+}
+
 @media (max-width: 480px) {
+  .auth-wrapper {
+    padding: 1.5rem 1rem;
+  }
+
   .center {
-    padding: 1.5rem 1.25rem;
+    padding: 1.5rem 1.15rem;
   }
 
   .center h1 {
     font-size: 1.7rem;
+  }
+
+  .txt_field input,
+  .center input[type="submit"] {
+    font-size: 1rem;
   }
 }
 
