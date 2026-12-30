@@ -78,3 +78,6 @@ You can also register a new account from `register.html` (username, password and
 ## Author
 
 **Satya Prakash**
+
+- GitHub: [@satayaprakash720](https://github.com/satayaprakash720)
+- Telegram: [@Harry_6600](https://t.me/Harry_6600)
